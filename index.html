@@ -1,0 +1,616 @@
+<!DOCTYPE html> 
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Minda Interaktif - Penentangan Tok Janggut</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 159, 64, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 195, 113, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HEADER SECTION */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+            text-shadow: 2px 2px 0px rgba(255, 107, 107, 0.2);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* CENTRAL MIND MAP HUB */
+        .mindmap-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease 0.3s backwards;
+        }
+
+        .center-circle {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff9f40 100%);
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.4);
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .center-circle::before {
+            content: '🗡️';
+            position: absolute;
+            font-size: 8em;
+            opacity: 0.15;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .center-circle h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .center-circle p {
+            font-size: 0.9em;
+            text-align: center;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        /* CARDS GRID LAYOUT */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .factor-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            opacity: 0;
+            animation: slideInUp 0.6s ease forwards;
+        }
+
+        .factor-card:nth-child(1) { animation-delay: 0.1s; }
+        .factor-card:nth-child(2) { animation-delay: 0.2s; }
+        .factor-card:nth-child(3) { animation-delay: 0.3s; }
+        .factor-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .factor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--card-color-1), var(--card-color-2));
+        }
+
+        .factor-card:nth-child(1) {
+            --card-color-1: #ff6b6b;
+            --card-color-2: #ee5a6f;
+        }
+
+        .factor-card:nth-child(2) {
+            --card-color-1: #4ecdc4;
+            --card-color-2: #44a3a3;
+        }
+
+        .factor-card:nth-child(3) {
+            --card-color-1: #ffd93d;
+            --card-color-2: #ffb100;
+        }
+
+        .factor-card:nth-child(4) {
+            --card-color-1: #a78bfa;
+            --card-color-2: #8b5cf6;
+        }
+
+        .factor-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+        }
+
+        .card-header {
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--card-color-1), var(--card-color-2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .factor-card:hover .card-icon {
+            transform: scale(1.1) rotate(360deg);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--card-color-1), var(--card-color-2));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .card-title h3 {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .card-label {
+            display: inline-block;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, var(--card-color-1), var(--card-color-2));
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .card-content {
+            padding: 0 30px 30px;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .factor-card.expanded .card-content {
+            max-height: 2000px;
+            opacity: 1;
+            padding: 30px;
+        }
+
+        .content-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid var(--card-color-1);
+            transition: all 0.3s ease;
+        }
+
+        .content-section:hover {
+            background: #e9ecef;
+            transform: translateX(8px);
+        }
+
+        .content-section h4 {
+            font-size: 1.1em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .section-emoji {
+            font-size: 1.4em;
+        }
+
+        .content-section p {
+            color: #555;
+            line-height: 1.9;
+            font-size: 1.05em;
+            text-align: justify;
+        }
+
+        .expand-btn {
+            display: block;
+            width: calc(100% - 60px);
+            margin: 0 30px 25px;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--card-color-1), var(--card-color-2));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .expand-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .factor-card.expanded .expand-btn {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+
+        /* CONCLUSION BOX */
+        .conclusion-box {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease 0.5s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #ff6b6b, #ff9f40, #ffd93d, #4ecdc4);
+        }
+
+        .conclusion-box h2 {
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            text-align: center;
+            background: linear-gradient(135deg, #ff6b6b, #ff9f40);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .conclusion-box p {
+            font-size: 1.15em;
+            line-height: 2;
+            color: #555;
+            text-align: justify;
+        }
+
+        .legend {
+            text-align: center;
+            margin: 40px 0;
+            padding: 25px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease 1s backwards;
+        }
+
+        .legend p {
+            font-size: 1.05em;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .legend strong {
+            color: #ff6b6b;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .center-circle {
+                width: 260px;
+                height: 260px;
+            }
+
+            .center-circle h2 {
+                font-size: 1.4em;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .conclusion-box {
+                padding: 30px 20px;
+            }
+
+            .conclusion-box h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗡️ Penentangan Tok Janggut Terhadap British di Kelantan</h1>
+            <p>Perjuangan melawan penjajahan British di Kelantan pada awal abad ke-20 yang dipimpin oleh Tok Janggut berpunca daripada kemerosotan kuasa pembesar tradisional, sistem cukai yang menindas, layanan zalim pegawai British, serta semangat mempertahankan maruah dan kehormatan bangsa Melayu.</p>
+        </div>
+
+        <div class="mindmap-center">
+            <div class="center-circle">
+                <h2>Tok Janggut vs British</h2>
+                <p>4 Faktor Utama Penentangan 1915</p>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <!-- CARD 1 -->
+            <div class="factor-card" id="card1">
+                <div class="card-header">
+                    <div class="card-number">1</div>
+                    <div class="card-icon">👑</div>
+                    <span class="card-label">Faktor Politik</span>
+                    <div class="card-title">
+                        <h3>Kemerosotan Pengaruh Engku Besar Jeram</h3>
+                    </div>
+                </div>
+                <button class="expand-btn" onclick="toggleCard('card1')">📖 Baca Selanjutnya</button>
+                <div class="card-content">
+                    <div class="content-section">
+                        <h4><span class="section-emoji">📌</span> Point (Isi)</h4>
+                        <p>Kemerosotan kuasa Engku Besar Jeram Tun Ahmad akibat perubahan sistem pentadbiran British menjadi punca utama penentangan Tok Janggut.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">📖</span> Explanation (Huraian)</h4>
+                        <p>British telah menggantikan sistem pemerintahan tradisional dengan sistem jajahan yang ditadbir oleh pegawai British, sekali gus menghapuskan kuasa autonomi pembesar tempatan. Perubahan ini menjejaskan maruah dan kedudukan pemimpin Melayu.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">💡</span> Example (Contoh)</h4>
+                        <p>Pada tahun 1905, British menubuhkan Jajahan Pasir Puteh dan melantik Che Latif dari Singapura sebagai Ketua Jajahan, manakala Engku Besar Jeram diturunkan pangkat kepada Tok Kweng Muda. Beliau kehilangan hak mengutip cukai, mengurus kes sivil, dan terpaksa membayar cukai atas tanah sendiri, sesuatu yang bercanggah dengan adat Melayu. Keadaan ini menimbulkan rasa tidak puas hati hingga beliau mendorong Tok Janggut menentang British.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">🔗</span> Link (Kaitan)</h4>
+                        <p>Oleh itu, penghakisan kuasa pembesar tradisional akibat campur tangan British menjadi pencetus utama penentangan Tok Janggut.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="factor-card" id="card2">
+                <div class="card-header">
+                    <div class="card-number">2</div>
+                    <div class="card-icon">💰</div>
+                    <span class="card-label">Faktor Ekonomi</span>
+                    <div class="card-title">
+                        <h3>Pengenalan Sistem Cukai Baharu</h3>
+                    </div>
+                </div>
+                <button class="expand-btn" onclick="toggleCard('card2')">📖 Baca Selanjutnya</button>
+                <div class="card-content">
+                    <div class="content-section">
+                        <h4><span class="section-emoji">📌</span> Point (Isi)</h4>
+                        <p>Sistem cukai baharu yang diperkenalkan oleh British membebankan rakyat dan menimbulkan kemarahan penduduk Pasir Puteh.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">📖</span> Explanation (Huraian)</h4>
+                        <p>Untuk meningkatkan hasil negeri, British memperkenalkan cukai ke atas pelbagai sumber termasuk tanah, tanaman, dan ternakan, tanpa mengambil kira kemampuan rakyat. Sistem ini dianggap zalim dan tidak berperikemanusiaan berbanding pentadbiran Melayu tradisional.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">💡</span> Example (Contoh)</h4>
+                        <p>Undang-undang Hasil Padi dan Kelapa 1905 mewajibkan semua pemilik tanah membayar cukai walaupun tanah tidak diusahakan. Mulai 1 Januari 1915, kadar cukai tanah diperketat — 97½ sen seekar bagi padi sawah, 46 sen bagi padi huma, dan antara 1 hingga 12½ sen sepokok buah-buahan. Rakyat turut dikenakan cukai kepala dan cukai tambahan, menyebabkan mereka semakin terbeban.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">🔗</span> Link (Kaitan)</h4>
+                        <p>Maka, beban cukai yang berat dan dasar ekonomi British yang menindas telah mendorong Tok Janggut bangkit menentang penjajahan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="factor-card" id="card3">
+                <div class="card-header">
+                    <div class="card-number">3</div>
+                    <div class="card-icon">😡</div>
+                    <span class="card-label">Faktor Sosial</span>
+                    <div class="card-title">
+                        <h3>Perasaan Tidak Puas Hati Rakyat</h3>
+                    </div>
+                </div>
+                <button class="expand-btn" onclick="toggleCard('card3')">📖 Baca Selanjutnya</button>
+                <div class="card-content">
+                    <div class="content-section">
+                        <h4><span class="section-emoji">📌</span> Point (Isi)</h4>
+                        <p>Rasa tidak puas hati terhadap sistem cukai dan layanan kasar pegawai British mendorong Tok Janggut memimpin penentangan.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">📖</span> Explanation (Huraian)</h4>
+                        <p>Penduduk Pasir Puteh menghadapi pelbagai kesukaran ketika membayar cukai, termasuk jarak jauh ke pejabat daerah, waktu bayaran terhad, dan layanan tidak sopan pegawai British.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">💡</span> Example (Contoh)</h4>
+                        <p>Tok Janggut sendiri beberapa kali gagal membuat bayaran kerana tiba lewat ke pejabat. Beliau kemudian menyeru penduduk memulaukan bayaran cukai, dan seruan itu mendapat sambutan ramai. Apabila pihak British mengeluarkan saman dan waran tangkap, kemarahan rakyat semakin memuncak. Tambahan pula, Tok Janggut menyimpan dendam peribadi kerana bapanya Panglima Munas dan abangnya Mat Tahir dibunuh oleh British.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">🔗</span> Link (Kaitan)</h4>
+                        <p>Oleh itu, penindasan dan ketidakadilan British terhadap rakyat tempatan memperkukuh semangat Tok Janggut untuk menentang penjajahan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="factor-card" id="card4">
+                <div class="card-header">
+                    <div class="card-number">4</div>
+                    <div class="card-icon">⚔️</div>
+                    <span class="card-label">Faktor Pentadbiran</span>
+                    <div class="card-title">
+                        <h3>Sikap Ketua Jajahan Pasir Puteh</h3>
+                    </div>
+                </div>
+                <button class="expand-btn" onclick="toggleCard('card4')">📖 Baca Selanjutnya</button>
+                <div class="card-content">
+                    <div class="content-section">
+                        <h4><span class="section-emoji">📌</span> Point (Isi)</h4>
+                        <p>Sikap kasar dan sombong Ketua Jajahan Pasir Puteh, Che Latif, menambahkan kebencian rakyat terhadap pentadbiran British.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">📖</span> Explanation (Huraian)</h4>
+                        <p>Che Latif dikenali sebagai pegawai yang tidak bertolak ansur dan sering bertindak keras dalam urusan pungutan cukai. Beliau tidak menghormati penduduk tempatan dan lebih mengutamakan kepentingan orang luar.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">💡</span> Example (Contoh)</h4>
+                        <p>Pada tahun 1912, Che Latif mengenakan cukai kepala, cukai kelapa, dan cukai buah-buahan meskipun hasil padi merosot. Beliau juga menghina penduduk tempatan serta memberi kontrak hasil seperti telur penyu dan buah kercut kepada orang luar. Tindakannya menyebabkan rakyat semakin marah dan hilang kepercayaan terhadap pentadbiran British.</p>
+                    </div>
+                    <div class="content-section">
+                        <h4><span class="section-emoji">🔗</span> Link (Kaitan)</h4>
+                        <p>Oleh yang demikian, sikap zalim dan angkuh pegawai British seperti Che Latif menjadi faktor penting yang memuncakkan penentangan Tok Janggut.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>📜 Kesimpulan</h2>
+            <p>Kesimpulannya, penentangan Tok Janggut terhadap British di Kelantan berpunca daripada pelbagai faktor yang saling berkaitan. Kemerosotan kuasa pembesar tradisional seperti Engku Besar Jeram, sistem cukai yang membebankan rakyat, layanan tidak adil pegawai British, serta sikap angkuh Che Latif telah membangkitkan semangat perjuangan rakyat Pasir Puteh. Penentangan ini membuktikan bahawa Tok Janggut bukan sahaja memperjuangkan hak ekonomi rakyat, tetapi juga berjuang mempertahankan maruah, kehormatan, dan kebebasan bangsa Melayu daripada penjajahan British. Perjuangan beliau kekal sebagai simbol keberanian menentang kezaliman dan penindasan.</p>
+        </div>
+
+        <div class="legend">
+            <p>💡 <strong>Petua:</strong> Klik butang "Baca Selanjutnya" pada setiap kad untuk melihat huraian lengkap menggunakan format PEEL</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard(cardId) {
+            const card = document.getElementById(cardId);
+            const btn = card.querySelector('.expand-btn');
+            
+            // Close all other cards first
+            document.querySelectorAll('.factor-card').forEach(c => {
+                if (c.id !== cardId) {
+                    c.classList.remove('expanded');
+                    c.querySelector('.expand-btn').textContent = '📖 Baca Selanjutnya';
+                }
+            });
+            
+            // Toggle current card
+            if (card.classList.contains('expanded')) {
+                card.classList.remove('expanded');
+                btn.textContent = '📖 Baca Selanjutnya';
+            } else {
+                card.classList.add('expanded');
+                btn.textContent = '✖️ Tutup';
+                
+                // Smooth scroll to card
+                setTimeout(() => {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
